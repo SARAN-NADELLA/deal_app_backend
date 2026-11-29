@@ -19,13 +19,13 @@ public class products {
     private String description;
     private String category;
 
-    private double originalPrice;
-    private double discountPrice;
+    private Double originalPrice;
+    private Double discountPrice;
     private int discountPercentage;
 
     private String imageUrl;
 
-    private int stock;
+    private Integer stock;
 
     private LocalDate startDate;
     private LocalDate endDate;
@@ -41,7 +41,7 @@ public class products {
     private double distance;
 
 
-    public products(int id, int shopId, String name, String description, String category, double originalPrice, double discountPrice, int discountPercentage, String imageUrl, int stock, LocalDate startDate, LocalDate endDate, String shopname, String shopdescription, String address, String city, double latitude, double longitude, String shopcategory, String shopimageUrl, double rating, double distance) {
+    public products(int id, int shopId, String name, String description, String category, Double originalPrice, Double discountPrice, int discountPercentage, String imageUrl, Integer stock, LocalDate startDate, LocalDate endDate, String shopname, String shopdescription, String address, String city, double latitude, double longitude, String shopcategory, String shopimageUrl, double rating, double distance) {
         this.id = id;
         this.shopId = shopId;
         this.name = name;
@@ -72,6 +72,9 @@ public class products {
     }
 
     // Getters and Setters
+
+    @jakarta.persistence.Transient
+    public String getOffer() { return discountPercentage + "% OFF"; }
 
     public int getId() {
         return id;
@@ -193,19 +196,19 @@ public class products {
         this.category = category;
     }
 
-    public double getOriginalPrice() {
+    public Double getOriginalPrice() {
         return originalPrice;
     }
 
-    public void setOriginalPrice(double originalPrice) {
+    public void setOriginalPrice(Double originalPrice) {
         this.originalPrice = originalPrice;
     }
 
-    public double getDiscountPrice() {
+    public Double getDiscountPrice() {
         return discountPrice;
     }
 
-    public void setDiscountPrice(double discountPrice) {
+    public void setDiscountPrice(Double discountPrice) {
         this.discountPrice = discountPrice;
     }
 
@@ -225,11 +228,11 @@ public class products {
         this.imageUrl = imageUrl;
     }
 
-    public int getStock() {
+    public Integer getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
+    public void setStock(Integer stock) {
         this.stock = stock;
     }
 

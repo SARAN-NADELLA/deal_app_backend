@@ -1,0 +1,209 @@
+{
+  "categories": [
+    "Food",
+    "Fashion",
+    "Footwear",
+    "Electronics",
+    "Furniture",
+    "jewellery",
+    "automobile"
+  ],
+  "rating": 4.5,
+  "distance": 1.2,
+  "types": [
+    {
+      "name": "Percentage Discount",
+      "template": "{percent}% OFF",
+      "fields": [
+        "percent"
+      ]
+    },
+    {
+      "name": "Flat Amount Discount",
+      "template": "₹{amount} OFF",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "name": "Fixed Offer Price",
+      "template": "NOW ₹{price}",
+      "fields": [
+        "price"
+      ]
+    },
+    {
+      "name": "Up To Percentage Discount",
+      "template": "UP TO {percent}% OFF",
+      "fields": [
+        "percent"
+      ]
+    },
+    {
+      "name": "Discount Range",
+      "template": "{min}–{max}% OFF",
+      "fields": [
+        "min",
+        "max"
+      ]
+    },
+    {
+      "name": "Starting Price",
+      "template": "STARTING AT ₹{price}",
+      "fields": [
+        "price"
+      ]
+    },
+    {
+      "name": "Uniform Price",
+      "template": "EVERYTHING AT ₹{price}",
+      "fields": [
+        "price"
+      ]
+    },
+    {
+      "name": "Buy X Get Y Free",
+      "template": "BUY {buy} GET {free} FREE",
+      "fields": [
+        "buy",
+        "free"
+      ]
+    },
+    {
+      "name": "Bundle Pricing",
+      "template": "{quantity} FOR ₹{price}",
+      "fields": [
+        "quantity",
+        "price"
+      ]
+    },
+    {
+      "name": "Combo Offer",
+      "template": "COMBO ₹{price}",
+      "fields": [
+        "price",
+        "included"
+      ]
+    },
+    {
+      "name": "Additional Item Discount",
+      "template": "{ordinal} ITEM {percent}% OFF",
+      "fields": [
+        "item",
+        "percent"
+      ]
+    },
+    {
+      "name": "Free Gift",
+      "template": "FREE GIFT",
+      "fields": [
+        "gift",
+        "eligibility"
+      ]
+    },
+    {
+      "name": "Minimum Purchase Discount",
+      "template": "₹{amount} OFF ABOVE ₹{threshold}",
+      "fields": [
+        "amount",
+        "threshold"
+      ]
+    },
+    {
+      "name": "Extra Discount",
+      "template": "EXTRA {percent}% OFF",
+      "fields": [
+        "percent"
+      ]
+    },
+    {
+      "name": "Cashback",
+      "template": "{value} CASHBACK",
+      "fields": [
+        "unit",
+        "value"
+      ]
+    },
+    {
+      "name": "Coupon Offer",
+      "template": "USE CODE {code}",
+      "fields": [
+        "code",
+        "conditions"
+      ]
+    },
+    {
+      "name": "Membership Offer",
+      "template": "MEMBERS GET {percent}% OFF",
+      "fields": [
+        "percent",
+        "eligibility"
+      ]
+    },
+    {
+      "name": "Exchange Offer",
+      "template": "EXCHANGE ₹{amount} OFF",
+      "fields": [
+        "amount",
+        "conditions"
+      ]
+    },
+    {
+      "name": "Bank Offer",
+      "template": "BANK OFFER {percent}%",
+      "fields": [
+        "bank",
+        "percent",
+        "conditions"
+      ]
+    },
+    {
+      "name": "Slab-Based Discount",
+      "template": "SHOP MORE, SAVE MORE",
+      "fields": [
+        "slabs"
+      ]
+    },
+    {
+      "name": "Charge Waiver",
+      "template": "{remaining}% {charge}",
+      "fields": [
+        "charge",
+        "percent"
+      ]
+    },
+    {
+      "name": "Financing Offer",
+      "template": "{finance}",
+      "fields": [
+        "months",
+        "finance",
+        "conditions"
+      ]
+    },
+    {
+      "name": "Free Service",
+      "template": "FREE {service}",
+      "fields": [
+        "service",
+        "eligibility"
+      ]
+    },
+    {
+      "name": "Extra Quantity",
+      "template": "EXTRA {value} QUANTITY",
+      "fields": [
+        "quantityUnit",
+        "value"
+      ]
+    },
+    {
+      "name": "Custom Offer",
+      "template": "{custom}",
+      "fields": [
+        "custom",
+        "conditions"
+      ]
+    }
+  ]
+}

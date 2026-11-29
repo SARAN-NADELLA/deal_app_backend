@@ -14,15 +14,16 @@ import java.util.List;
 public class productController {
     @Autowired
     ProductService service;
+    @Autowired MerchantFeed merchantFeed;
 
-    @PostMapping("/products")
+    @PostMapping(value="/products", headers="!Idempotency-Key")
     public ResponseEntity<List<products>> addProducts(@RequestBody List<products> prod){
         return new ResponseEntity<>(service.addProducts(prod),HttpStatus.CREATED);
     }
 
     @GetMapping("/products")
-    public ResponseEntity<List<products>> getAllProducts(){
-        return new ResponseEntity<>(service.getAllProducts(),HttpStatus.OK);
+    public ResponseEntity<List<Object>> getAllProducts() throws Exception {
+        return new ResponseEntity<>(merchantFeed.feed(service.getAllProducts()),HttpStatus.OK);
     }
 
 
