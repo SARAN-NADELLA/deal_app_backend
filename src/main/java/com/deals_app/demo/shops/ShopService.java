@@ -19,6 +19,8 @@ public class ShopService {
     public List<shops> getAllShops() {
         return repo.findAll();
     }
+
+    public List<String> merchantCities() {
+        return repo.merchantCities();
+    }
 }
-
-

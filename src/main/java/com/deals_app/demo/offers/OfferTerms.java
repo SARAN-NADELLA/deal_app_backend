@@ -1,4 +1,4 @@
-package com.deals_app.demo.products;
+package com.deals_app.demo.offers;
 
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
@@ -7,8 +7,6 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 import java.util.*;
 import java.math.*;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 
 @Component
 public class OfferTerms {
@@ -39,7 +37,7 @@ public class OfferTerms {
         if(!allowed.containsAll(v.keySet()))throw invalid("Unexpected offer details.");
         Map<String,String> display=new HashMap<>();Map<String,BigDecimal> amounts=new HashMap<>();
         for(String k:allowed){
-            if(k.equals("original")&&type.equals("Fixed Offer Price")&&(v.get(k)==null||v.get(k).isBlank()))continue;
+            if(k.equals("original")&&Set.of("Fixed Offer Price","Percentage Discount").contains(type)&&(v.get(k)==null||v.get(k).isBlank()))continue;
             String raw=text(v.get(k),500,k);display.put(k,raw);
             if(numbers.contains(k)){
                 var n=number(raw);amounts.put(k,n);display.put(k,format(n));

@@ -14,7 +14,10 @@ public class shopController {
     @Autowired
     ShopService service;
     @PostMapping("/shops")
-    public ResponseEntity<List<shops>> addShops(@RequestBody List<shops> shopsList){
+    public ResponseEntity<List<shops>> addShops(
+            @RequestHeader(value="X-Import-Token", required=false) String token,
+            @RequestBody List<shops> shopsList){
+        com.deals_app.demo.config.ImportAccess.check(token);
         return new ResponseEntity<>(service.addShops(shopsList), HttpStatus.CREATED);
     }
 
@@ -23,4 +26,8 @@ public class shopController {
         return new ResponseEntity<>(service.getAllShops(),HttpStatus.OK);
     }
 
+    @GetMapping("/shops/cities")
+    public List<String> merchantCities() {
+        return service.merchantCities();
+    }
 }
