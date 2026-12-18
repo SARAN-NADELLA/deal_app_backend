@@ -16,7 +16,7 @@ import static com.deals_app.demo.offers.OfferTerms.*;
 
 @RestController
 @ConditionalOnProperty(name="merchant.store",havingValue="sql",matchIfMissing=true)
-@CrossOrigin(origins={"${merchant.origin:https://hyperlocal-deals-merchant-v2.upliftingpine17.chatgpt.site}","http://localhost:5173","http://127.0.0.1:5173"},allowPrivateNetwork="true")
+@CrossOrigin(origins={"${merchant.origin:https://hyperlocal-deals-merchant-v2.upliftingpine17.chatgpt.site}","https://findmydeal-merchant.web.app","http://localhost:5173","http://127.0.0.1:5173"},allowPrivateNetwork="true")
 class SqlMerchantOffers {
     private static final ZoneId INDIA=ZoneId.of("Asia/Kolkata");
     private final EntityManager db;

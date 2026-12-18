@@ -19,7 +19,7 @@ import static com.deals_app.demo.offers.OfferTerms.*;
 
 @RestController
 @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="merchant.store",havingValue="firestore")
-@CrossOrigin(origins = {"${merchant.origin:https://hyperlocal-deals-merchant-v2.upliftingpine17.chatgpt.site}", "http://localhost:5173", "http://127.0.0.1:5173", "http://127.0.0.1:4173"})
+@CrossOrigin(origins = {"${merchant.origin:https://hyperlocal-deals-merchant-v2.upliftingpine17.chatgpt.site}", "https://findmydeal-merchant.web.app","http://localhost:5173", "http://127.0.0.1:5173", "http://127.0.0.1:4173"})
 public class MerchantFeed {
     private final OfferTerms terms;
     private final OfferRepository legacy;
