@@ -294,4 +294,23 @@ class MerchantCatalogTest {
         return http.send(request.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(body)).build(),
                 HttpResponse.BodyHandlers.ofString());
     }
+    @Autowired AdminController admin;
+    @Test
+    @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named="FMD_TEST_FIREBASE_READ",matches="true")
+    void configuredFirebaseReader() {
+        var result=new AdminRecords(jdbc,json).read();
+        assertEquals(List.of(),result.get("errors"));
+    }
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+    @Test void adminIsolationAndSlots() throws Exception {
+        for(String path:List.of("/admin/dashboard","/admin/ads")){
+            var req=HttpRequest.newBuilder(URI.create("http://localhost:"+port+path)).header("Authorization","Bearer invalid").build();
+            assertEquals(401,HttpClient.newHttpClient().send(req,HttpResponse.BodyHandlers.ofString()).statusCode());
+        }
+        assertEquals(5,new AdminRecords(jdbc,json).database().size());
+        for(boolean enabled:List.of(true,false)){
+            admin.change(new AdminController.Change("DashboardTest","Home",2,enabled,null,null,null,false,null));
+            assertTrue(json.valueToTree(admin.ads()).path("slots").isArray());
+        }
+    }
 }
